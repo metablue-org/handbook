@@ -1,0 +1,25 @@
+[project]
+name = "metablue-handbook"
+version = "0.1.0"
+description = "How MetaBlue projects are planned, built and checked."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+[dependency-groups]
+dev = ["detect-secrets", "mypy", "pre-commit", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["scripts"]
