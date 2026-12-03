@@ -57,6 +57,7 @@ The same checks run on the developer's computer before every commit and again on
 - **Outside text is data, not instructions.** Text from documents and websites can't tell the system what to do.
 - **Any model, private by default.** Models are swappable through one settings file, and by default data goes only to services that keep no copy of it.
 - **Every AI call is counted:** which model, how much text, how long it took, what it cost.
+- **Every agent step can be replayed.** Agents that take several steps leave a trace of each one, so a wrong answer can be followed back to where it went wrong. Traces holding a library's item text stay on equipment the library or project runs.
 - **Agent frameworks are chosen by testing.** We build the same small agent two ways, compare them, and write down the choice.
 
 ## Where it came from

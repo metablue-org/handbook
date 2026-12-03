@@ -51,6 +51,23 @@ The parts that matter most (the proposal format, the checks in code, the gateway
 
 A framework tied to one model provider is fine for our own development tools, but not inside a product that promises libraries a choice of model.
 
-## Observability
+## Tracing: seeing what an agent did
 
-When a project needs to see what agents did in production, it uses tracing that can run on the project's own server and is off by default. Traces can hold item text, so the privacy rules above apply to them.
+An eval says how often the AI is right. A trace shows why it went wrong on one case: every step an agent took, in order, with what it read and what it decided. Once an agent takes more than one step, debugging without traces is guesswork.
+
+**When it's required:** from a project's first agent that takes more than one step (calls tools, retries, or hands off to another agent). A single model call is covered by the call log in the design rules above.
+
+**What each trace records:**
+- each step: the model call, the tool call or the hand-off, in order;
+- the prompt and the response;
+- model, tokens, time taken and cost;
+- the proposed change, and whether the code checks accepted or rejected it, with the reason;
+- the project version, the config and, for eval runs, the test case ID.
+
+**Rules:**
+1. **Standard format, one place.** Traces are sent from the project's model gateway and agent code using OpenTelemetry, the open standard for traces, following its conventions for AI calls. Where they're sent is a setting, so the tool that receives them can be swapped without code changes. [ADR 0005](adr/0005-tracing-through-opentelemetry-with-langfuse.md) sets the default tool.
+2. **Off by default.** A project or library turns tracing on deliberately.
+3. **Item text stays private.** Traces contain prompts, and prompts contain item text. A trace holding text from an item a library owns or licenses goes only to a tracing tool the library or project runs itself. Public data (Library of Congress records, the project's test sets) may go to a hosted service.
+4. **Short retention.** Self-hosted traces are deleted after 30 days unless the owner sets otherwise. Page images are never stored in traces; a trace refers to them by name.
+5. **Tests don't trace.** Unit tests run with tracing off, and never need a tracing tool to pass.
+6. **Our records stay ours.** The call log from the gateway (model, tokens, cost) remains the source for cost reports, and eval results remain files in the repo. A tracing tool is a better way to look at them, not where they live.

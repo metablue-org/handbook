@@ -6,6 +6,7 @@ How the handbook has changed. The format follows [Keep a Changelog](https://keep
 
 ### Added
 - First version: the plain-language summary (ADLC), process, controls, standards, AI systems guidance and tracker guide.
-- Decision records 1 to 4: recording decisions, our own lifecycle borrowing from Spec Kit and the AI FDE course, GitHub Issues and Projects as the tracker, and pre-commit running the same checks locally and in CI.
+- Decision records 1 to 5: recording decisions, our own lifecycle borrowing from Spec Kit and the AI FDE course, GitHub Issues and Projects as the tracker, pre-commit running the same checks locally and in CI, and tracing through OpenTelemetry with Langfuse as the default tool.
+- Tracing rules for agents in AI_SYSTEMS: what each trace records, when it's required, and how item text stays private.
 - Project template with docs, checks, CI and issue templates, tested by adopting it in the Cataloging Assistant.
 - `scripts/setup_tracker.py` to set up shared labels, phase milestones and the board.
