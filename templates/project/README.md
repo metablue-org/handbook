@@ -4,7 +4,7 @@ The files every MetaBlue project starts with. They give a new project its docume
 
 ## Starting a project
 
-1. Create the repo under `metablue-org` and copy everything in this folder into it, including the hidden `.github`, `.gitattributes`, `.pre-commit-config.yaml` and `.secrets.baseline` files. Don't copy this README.
+1. Create the repo under `metablue-org` and copy everything in this folder into it, including the hidden `.github` (CI, Dependabot, issue and pull request templates), `.gitattributes`, `.pre-commit-config.yaml` and `.secrets.baseline` files. Don't copy this README.
 2. Add the tool settings below to `pyproject.toml`, and add the development tools:
    ```
    uv add --dev ruff mypy pytest pytest-cov pre-commit detect-secrets pip-audit

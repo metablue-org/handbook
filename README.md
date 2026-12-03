@@ -18,7 +18,8 @@ How MetaBlue projects are planned, built and checked. MetaBlue builds free, open
 
 ## Projects that follow it
 
-- [MetaBlue Cataloging Assistant](https://github.com/metablue-org/cataloging-assistant): drafts MARC 21 records with linked headings for catalogers to review.
+- MetaBlue Cataloging Assistant (`metablue-org/cataloging-assistant`, private until its first release): drafts MARC 21 records with linked headings for catalogers to review.
+- [MetaBlue Vocabulary](https://github.com/metablue-org/vocabulary): a local, searchable copy of library subject vocabularies and classification.
 
 ## Changing the handbook
 

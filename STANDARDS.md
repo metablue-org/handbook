@@ -40,6 +40,16 @@ Most people who read MetaBlue documents aren't developers. Write for them.
 - **Branches:** `feat/<name>`, `fix/<name>`, `docs/<name>`, `chore/<name>`.
 - **Work attributed to AI agents** carries a `Co-Authored-By` line naming the model.
 
+## Public repos before a first release
+
+MetaBlue works in the open, so most repos are public long before they're ready to use. Make that obvious:
+
+- A notice at the top of the README: "Pre-alpha: in active development, not ready for use", with a link to `docs/STATUS.md`.
+- The repo description starts with "Work in progress:", and the repo has the `work-in-progress` topic.
+- Version numbers stay at 0.0.x, and there are no GitHub releases until the first phase is delivered.
+- Before a private repo becomes public, scan its whole history for keys, personal data and private notes.
+- Turn on secret scanning with push protection, Dependabot alerts, private vulnerability reporting and branch protection for `main`.
+
 ## Data and secrets
 
 - Never commit `.env` files, keys, tokens, personal data or downloaded data sets.
