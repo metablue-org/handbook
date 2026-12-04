@@ -8,10 +8,10 @@ See [ADR 0003](adr/0003-github-issues-and-projects-as-tracker.md) for why we cho
 
 | Idea | In GitHub | Example |
 |---|---|---|
-| A project | A repository | `cataloging-assistant` |
+| A project | A repository, with a short code | `cataloging-assistant`, code `CA` |
 | A phase in `docs/PLAN.md` | A milestone in that repo, with a target date | "Phase 1: Cataloging workbench" |
 | A larger piece of a phase | A parent issue with sub-issues | "Vocabulary database" |
-| One slice of work, one pull request | An issue | "Add LCGFT to the vocabulary database" |
+| One slice of work, one pull request | An issue, its title starting with the project code | "[VOC] Add LCGFT to the vocabulary database" |
 | Kind of work | Issue type: Feature, Task or Bug | Feature |
 | Where it is | The board's Status field | In progress |
 
@@ -26,10 +26,29 @@ One organization project, **MetaBlue**, holds issues from every repo.
 | Size | XS, S, M, L | Rough effort. Anything bigger than L gets split |
 | Phase | The repo's milestone | Which phase it belongs to |
 
-Views:
+Views, each sorted by priority:
+- **All:** every issue, with its project, type, phase, priority and size.
 - **Board:** columns by Status, for daily work.
-- **Plan:** a roadmap by milestone, for the big picture.
-- **Ready:** a list of Ready issues sorted by priority, for picking the next one.
+- **Plan:** a table grouped by phase, for the big picture. (A roadmap view needs start and end dates on every issue, which we don't keep.)
+- **Ready:** only the Ready issues, for picking the next one.
+
+Workflows keep Status current without anyone moving cards:
+- A new item starts in **Backlog**.
+- Linking a pull request to an issue moves it to **In review**.
+- Merging the pull request or closing the issue moves it to **Done**.
+- New open issues are added to the board automatically. GitHub's free plan allows one auto-add rule, which covers `cataloging-assistant`; every repo's issue templates also name the board, so issues opened from a template land on it too. Issues created another way are added by hand or with `gh project item-add`.
+
+## Project codes
+
+Every issue title starts with its project's code in square brackets, so it's clear which project an issue belongs to wherever it appears: on the board, in notifications and in search.
+
+| Code | Repository |
+|---|---|
+| `HB` | `handbook` |
+| `CA` | `cataloging-assistant` |
+| `VOC` | `vocabulary` |
+
+A new project picks a short code, adds it here, and puts it in its issue templates. Issue numbers are GitHub's own, are counted per repo and never change, so the order of work comes from the Priority field, not from the number.
 
 ## How an issue moves
 
@@ -41,13 +60,13 @@ Views:
 
 ## Writing a good issue
 
-Use the repo's issue templates. Every issue says:
+Use the repo's issue templates. Every issue has a title starting with its project code, and says:
 
 - **Why:** one or two sentences a non-developer can follow.
 - **Done when:** a checkbox list that anyone could verify.
 - **Notes:** links to the spec, plan section or ADR it comes from.
 
-Coding agents create issues with the `gh` command-line tool from the approved plan, and the owner checks them before they move to Ready.
+Coding agents create issues with the `gh` command-line tool from the approved plan, with the project code in each title, add them to the board, and the owner checks them before they move to Ready.
 
 ## Labels
 
@@ -62,4 +81,4 @@ Labels describe the area of the code, not status or priority (those are board fi
 
 ## Setting it up
 
-`scripts/setup_tracker.py` creates the shared labels and the phase milestones in a repo. The board itself is created once by hand, with the steps in that script's help text.
+`scripts/setup_tracker.py` creates the shared labels and the phase milestones in a repo, and creates the board with its Priority and Size fields. GitHub has no command for views and workflows, so those are set once by hand, with the steps in that script's help text.

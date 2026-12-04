@@ -7,6 +7,8 @@ How the handbook has changed. The format follows [Keep a Changelog](https://keep
 ### Changed
 - Coding agents may merge a pull request when the owner asks, after the owner's review and once checks are green. The owner still reviews every pull request and approves every merge. Previously only the owner could merge.
 - The build stage now says plainly that a pull request updates STATUS, PLAN and CHANGELOG itself, rather than after it merges.
+- Issue titles start with a project code in square brackets (`[HB]`, `[CA]`, `[VOC]`), listed in TRACKER. Issue templates fill in the code and add the issue to the board.
+- The board has four views sorted by priority (All, Board, Plan, Ready); Plan is a table grouped by phase rather than a roadmap. TRACKER lists the workflows that keep Status current.
 
 ## [0.1.0] - 2026-12-01
 
