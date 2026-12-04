@@ -12,7 +12,7 @@ No single layer is enough, because each one can be skipped or missed. Together t
 | 2. pre-commit hooks | Every `git commit` | Formatting, lint, types, secrets, failing tests | Yes, with `--no-verify`, which the rules forbid |
 | 3. CI on GitHub | Every push and pull request | Everything in layer 2, plus known security holes in packages | No |
 | 4. Branch protection | Merging to `main` | Merging with failing CI or without a pull request | Only by an admin |
-| 5. Human review | Every pull request | Wrong approach, unclear code, missing tests, doc drift | No: the owner merges every pull request |
+| 5. Human review | Every pull request | Wrong approach, unclear code, missing tests, doc drift | No: the owner reviews every pull request and approves each merge |
 
 One command runs layers 2 and 3 locally:
 

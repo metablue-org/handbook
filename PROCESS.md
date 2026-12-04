@@ -8,8 +8,8 @@ For a two-page overview, read [ADLC.md](ADLC.md). This page is the full version.
 
 | Role | Who | Does |
 |---|---|---|
-| Owner | The project maintainer | Writes or approves the spec, approves each plan, merges every pull request, decides anything hard to undo |
-| Coding agent | Claude Code, Codex or similar | Drafts plans, issues, code, tests and docs; runs the checks; opens pull requests. Never merges and never turns off a check |
+| Owner | The project maintainer | Writes or approves the spec, approves each plan, reviews every pull request and approves each merge, decides anything hard to undo |
+| Coding agent | Claude Code, Codex or similar | Drafts plans, issues, code, tests and docs; runs the checks; opens pull requests. Merges only when the owner asks, after the owner's review and with checks green. Never turns off a check |
 | Reviewer | The owner, plus a second agent for high-risk work | Reads every change before it merges |
 | Domain experts | Practitioners (catalogers, selectors, and so on) | Check that the product fits real work. Their feedback can reset the plan |
 
@@ -63,9 +63,9 @@ Every issue has:
 6. Open a pull request using the template: what changed, why it matters to users, how it was tested, `Closes #<issue>`.
 7. CI runs the same checks plus a package security audit.
 8. Review: the owner reads every pull request. High-risk changes also get a review from the strongest available model (see "Choosing a model" below).
-9. The owner merges. The issue closes itself. Update `docs/STATUS.md`, tick the phase's criteria in `docs/PLAN.md` that this change satisfies, and add a line to `CHANGELOG.md`.
+9. The owner approves the merge, and either merges or asks the agent to. An agent merges only on the owner's request for that pull request, and only once its checks are green. The issue closes itself. (The pull request itself updates `docs/STATUS.md`, ticks the phase's criteria in `docs/PLAN.md` that it satisfies, and adds a line to `CHANGELOG.md`.)
 
-**Gate:** checks green, review done, owner merges.
+**Gate:** checks green, the owner has reviewed it and approved the merge.
 
 ### 5. Evaluate: AI features prove themselves
 
