@@ -2,6 +2,12 @@
 
 How the handbook has changed. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Coding agents may merge a pull request when the owner asks, after the owner's review and once checks are green. The owner still reviews every pull request and approves every merge. Previously only the owner could merge.
+- The build stage now says plainly that a pull request updates STATUS, PLAN and CHANGELOG itself, rather than after it merges.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
