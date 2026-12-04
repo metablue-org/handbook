@@ -12,9 +12,12 @@ Shows what it would do unless you add --apply. Needs the GitHub CLI (`gh`), logg
 The board needs the `project` permission: run `gh auth refresh -s project` first.
 Then, by hand in the browser (GitHub has no command for these yet):
   1. Board settings > Status: set the options to Backlog, Ready, In progress, In review, Done.
-  2. Add three views: Board (by Status), Plan (roadmap by milestone), Ready (filtered to Ready,
-     sorted by Priority).
-  3. Workflows: turn on "auto-add" for each MetaBlue repo, and "item closed" sets Status to Done.
+  2. Add four views, each sorted by Priority: All (table), Board (columns by Status),
+     Plan (table grouped by Milestone) and Ready (table filtered to status:Ready).
+     Each change asks "Save view?" before it sticks.
+  3. Workflows: "item added" sets Backlog; "pull request linked to issue" sets In review;
+     "item closed" and "pull request merged" set Done; "auto-add" for one repo (the free
+     plan's limit). Issue templates name the board, so other repos' issues still land on it.
 """
 
 from __future__ import annotations

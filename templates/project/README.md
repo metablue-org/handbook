@@ -12,8 +12,9 @@ The files every MetaBlue project starts with. They give a new project its docume
    uv run pre-commit run --all-files
    ```
 3. Fill in `docs/SPEC.md`, get it approved, then have the coding agent draft `docs/PLAN.md`.
-4. Run `scripts/setup_tracker.py` from the handbook to add the shared labels and the phase milestones, and add the repo to the MetaBlue project board.
-5. Turn on branch protection for `main` (see the handbook's CONTROLS.md).
+4. Pick a short project code, add it to the handbook's TRACKER.md, and put it in place of `CODE` in `.github/ISSUE_TEMPLATE/`.
+5. Run `scripts/setup_tracker.py` from the handbook to add the shared labels and the phase milestones, and add the repo to the MetaBlue project board.
+6. Turn on branch protection for `main` (see the handbook's CONTROLS.md).
 
 ## Tool settings for `pyproject.toml`
 
