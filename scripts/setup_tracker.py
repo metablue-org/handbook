@@ -101,6 +101,7 @@ def setup_repo(repo: str, plan: Path, apply: bool) -> None:
                 "gh",
                 "api",
                 f"repos/{repo}/milestones",
+                "--silent",
                 "-f",
                 f"title={phase.title}",
                 "-f",
